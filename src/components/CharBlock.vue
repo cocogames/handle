@@ -81,10 +81,11 @@ const partTwo = computed(() => {
 
 <template>
   <div
+    class="char-block"
     h-20 w-20 border-2
     flex="~ center" relative
     leading-1em font-serif
-    :class="blockColor"
+    :class="[blockColor, { 'char-block-active': active }]"
   >
     <template v-if="char?.char?.trim()">
       <!-- Zhuyin -->

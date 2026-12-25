@@ -12,10 +12,10 @@ watchEffect(() => {
 </script>
 
 <template>
-  <main font-sans text="center gray-700 dark:gray-300" select-none :class="{ colorblind }">
+  <main class="app-shell" font-sans text-center select-none :class="{ colorblind }">
     <NotTodayBanner v-if="dayNo < daySince" />
     <Navbar />
-    <div p="4">
+    <div class="game-content">
       <NoQuizToday v-if="!answer.word" />
       <NoFuturePlay v-else-if="dayNo > daySince && !isDev" />
       <NoPastPlay v-else-if="daySince - dayNo > DAYS_PLAY_BACK && !isDev" />

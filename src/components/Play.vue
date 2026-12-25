@@ -92,11 +92,12 @@ watchEffect(() => {
 
       <Transition name="fade-out">
         <div v-if="!isFinished" flex="~ col gap-2" items-center>
-          <div relative border="2 base rounded-0">
+          <div class="game-input-wrap" relative border="2 base rounded-0">
             <input
               ref="el"
               v-model="inputValue"
-              bg-transparent w-86 p3 outline-none text-center
+              class="game-input"
+              bg-transparent w-86 max-w-full p3 outline-none text-center
               type="text"
               autocomplete="false"
               :placeholder="t('input-placeholder')"

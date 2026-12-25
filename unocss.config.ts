@@ -4,20 +4,21 @@ import { defineConfig, presetAttributify, presetIcons, presetUno } from 'unocss'
 export default defineConfig({
   shortcuts: [
     {
-      'btn': 'px-4 py-1 rounded inline-block bg-primary text-white cursor-pointer tracking-wide op90 hover:op100 disabled:cursor-default disabled:bg-gray-600 disabled:!op50 disabled:pointer-events-none',
-      'icon-btn': 'text-1.2em cursor-pointer select-none opacity-75 transition duration-200 ease-in-out hover:opacity-100 hover:text-primary disabled:pointer-events-none',
-      'square-btn': 'flex flex-gap-2 items-center border border-base px2 py1 relative !outline-none',
-      'square-btn-mark': 'absolute h-2 w-2 bg-primary -right-0.2rem -top-0.2rem',
+      'btn': 'px-4 py-2 rounded-xl inline-flex items-center justify-center bg-primary text-white cursor-pointer tracking-wide font-semibold transition-colors duration-200 hover:bg-primary-deep active:translate-y-px disabled:cursor-default disabled:bg-gray-600 disabled:!op50 disabled:pointer-events-none',
+      'icon-btn': 'text-1.2em cursor-pointer select-none opacity-75 rounded-full transition duration-200 ease-in-out hover:opacity-100 hover:text-primary hover:bg-hover focus-visible:text-primary disabled:pointer-events-none',
+      'square-btn': 'flex flex-gap-2 items-center border border-base rounded-xl bg-base px3 py2 relative !outline-none transition-colors duration-200 hover:border-primary',
 
-      'bg-base': 'bg-white dark:bg-[#121212]',
-      'bg-overlay': 'bg-[#eee]:50 dark:bg-[#222]:50',
-      'bg-header': 'bg-gray-500:5',
-      'bg-active': 'bg-gray-500:8',
-      'bg-hover': 'bg-gray-500:20',
-      'border-base': 'border-gray-400:10',
+      'square-btn-mark': 'absolute h-2 w-2 bg-primary -right-0.2rem -top-0.2rem rounded-full',
 
-      'tab-button': 'font-light op50 hover:op80 h-full px-4',
-      'tab-button-active': 'op100 bg-gray-500:10',
+      'bg-base': 'bg-white dark:bg-[#2b2540]',
+      'bg-overlay': 'bg-[#29243f]:40 dark:bg-[#171321]:60',
+      'bg-header': 'bg-[#6750c9]:5',
+      'bg-active': 'bg-[#6750c9]:12',
+      'bg-hover': 'bg-[#6750c9]:10',
+      'border-base': 'border-[#6750c9]:16',
+
+      'tab-button': 'font-medium op60 hover:op90 h-full px-4',
+      'tab-button-active': 'op100 bg-[#6750c9]:10 text-primary',
     },
     [/^(flex|grid)-center/g, () => 'justify-center items-center'],
     [/^(flex|grid)-x-center/g, () => 'justify-center'],

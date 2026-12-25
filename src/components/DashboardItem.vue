@@ -6,11 +6,11 @@ defineProps<{
 </script>
 
 <template>
-  <div>
-    <div text-3xl font>
+  <div class="stat-item">
+    <div class="stat-value" text-3xl font-semibold>
       {{ value }}
     </div>
-    <div op50 text-center>
+    <div class="stat-label" text-center>
       {{ text }}
     </div>
   </div>
