@@ -38,7 +38,7 @@ const final = computed(() => ({ py: 'uo', zy: 'ㄨㄛ', sp: 'o' }[inputMode.valu
       <b>{{ t('rule') }}</b>
     </h2>
 
-    <p>{{ t('intro-1') }} <b text-ok>{{ t('intro-2') }}</b>。</p>
+    <p>{{ t('intro-1') }} <b text-ok>{{ t('intro-2') }}</b>{{ t('intro-2-end') }}</p>
     <p>{{ t('intro-3') }}</p>
     <div h-1px w-10 border="b base" m4 />
 

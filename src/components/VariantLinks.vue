@@ -4,9 +4,9 @@ import { t } from '~/i18n'
 
 <template>
   <div p5 flex="~ col center" class="variant-links">
-    <p text-xl font-serif mb4>
+    <h2 text-xl font-serif mb4>
       <b>{{ t('other-variants') }}</b>
-    </p>
+    </h2>
     <ul flex="~ col gap-3" text-left w-50 m2 list-disc>
       <li>
         <a href="https://pinyincaichengyu.com" target="_blank">拼音猜成语</a> - by <a href="https://twitter.com/_limboy">limboy</a>

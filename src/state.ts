@@ -3,6 +3,7 @@ import type { MatchType, ParsedChar } from './logic'
 import { START_DATE, TRIES_LIMIT, WORD_LENGTH, parseWord as _parseWord, testAnswer as _testAnswer, checkPass, getHint, isDstObserved, numberToHanzi } from './logic'
 import { useNumberTone as _useNumberTone, inputMode, meta, spMode, tries } from './storage'
 import { getAnswerOfDay } from './answers'
+import { locale, t } from './i18n'
 
 export const isIOS = /iPad|iPhone|iPod/.test(navigator.platform) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 export const isMobile = isIOS || /iPad|iPhone|iPod|Android|Phone|webOS/i.test(navigator.userAgent)
@@ -37,7 +38,7 @@ export const daySince = useDebounce(computed(() => {
   return Math.floor((+adjustedNow - +START_DATE) / 86400000)
 }))
 export const dayNo = ref(+(params.get('d') || daySince.value))
-export const dayNoHanzi = computed(() => `${numberToHanzi(dayNo.value)}日`)
+export const dayNoHanzi = computed(() => t('day-label', locale.value === 'en' ? dayNo.value : numberToHanzi(dayNo.value)))
 export const answer = computed(() =>
   params.get('word')
     ? {

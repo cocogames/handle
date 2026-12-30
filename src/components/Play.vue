@@ -91,7 +91,7 @@ watchEffect(() => {
       <div mt-1 />
 
       <Transition name="fade-out">
-        <div v-if="!isFinished" flex="~ col gap-2" items-center>
+        <div v-if="!isFinished" class="game-form">
           <div class="game-input-wrap" relative border="2 base rounded-0">
             <input
               ref="el"
@@ -124,6 +124,8 @@ watchEffect(() => {
             </div>
           </div>
           <button
+            class="game-submit"
+            type="button"
             mt3
             btn p="x6 y2"
             :disabled="input.length !== WORD_LENGTH"
@@ -138,12 +140,12 @@ watchEffect(() => {
             <div i-mdi-emoticon-devil-outline /> {{ t('view-answer') }}
           </button>
 
-          <div flex="~ center" mt4 :class="isFinished ? 'op0! pointer-events-none' : ''">
-            <button v-if="!useNoHint" mx2 icon-btn text-base pb2 gap-1 flex="~ center" @click="hint()">
-              <div i-carbon-idea /> {{ t('hint') }}
+          <div class="game-tools" flex="~ center" mt4 :class="isFinished ? 'op0! pointer-events-none' : ''">
+            <button v-if="!useNoHint" type="button" mx2 icon-btn text-base pb2 gap-1 flex="~ center" @click="hint()">
+              <div i-carbon-idea aria-hidden="true" /> {{ t('hint') }}
             </button>
-            <button mx2 icon-btn text-base pb2 gap-1 flex="~ center" @click="sheet()">
-              <div i-carbon-grid /> {{ t('cheatsheet') }}
+            <button type="button" mx2 icon-btn text-base pb2 gap-1 flex="~ center" @click="sheet()">
+              <div i-carbon-grid aria-hidden="true" /> {{ t('cheatsheet') }}
             </button>
           </div>
         </div>
@@ -158,26 +160,27 @@ watchEffect(() => {
       <template v-if="isDev">
         <div h-200 />
         <div op50 mb-2>
-          测试用
+          {{ t('dev-only') }}
         </div>
         <div flex gap2>
           <a
             class="btn"
             :href="`/?dev=hey&d=${dayNo - 1}`"
           >
-            上一天
+            {{ t('previous-day') }}
           </a>
           <button
             class="btn"
+            type="button"
             @click="reset"
           >
-            重置
+            {{ t('reset') }}
           </button>
           <a
             class="btn"
             :href="`/?dev=hey&d=${dayNo + 1}`"
           >
-            下一天
+            {{ t('next-day') }}
           </a>
         </div>
       </template>

@@ -13,17 +13,17 @@ watch(showShareDialog, (v) => {
 <template>
   <div flex="~ col" p6 items-center relative>
     <div absolute top-4 right-4 flex="~">
-      <button icon-btn @click="showShareDialog = false">
-        <div i-carbon-close />
+      <button type="button" icon-btn :aria-label="t('close')" :title="t('close')" @click="showShareDialog = false">
+        <div i-carbon-close aria-hidden="true" />
       </button>
     </div>
     <div v-if="shareType" absolute top-4 left-4 flex="~">
-      <button icon-btn @click="shareType = null">
-        <div i-carbon-arrow-left />
+      <button type="button" icon-btn :aria-label="t('back')" :title="t('back')" @click="shareType = null">
+        <div i-carbon-arrow-left aria-hidden="true" />
       </button>
     </div>
 
-    <p text-xl font-serif mb4>
+    <h2 text-xl font-serif mb4>
       <b>{{
         shareType === 'text'
           ? t('share-with-text')
@@ -31,7 +31,7 @@ watch(showShareDialog, (v) => {
             ? t('download-as-image')
             : t('share')
       }}</b>
-    </p>
+    </h2>
     <template v-if="!shareType">
       <div>
         {{ t('select-share-method') }}

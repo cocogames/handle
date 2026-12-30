@@ -45,14 +45,14 @@ const validWords = computed(() => allWords.value.filter(i => checkValidIdiom(i, 
 <template>
   <div p5 flex="~ col center" relative>
     <div absolute top-4 right-4 flex="~ gap-3">
-      <button icon-btn @click="close">
-        <div i-carbon-close />
+      <button type="button" icon-btn :aria-label="t('close')" :title="t('close')" @click="close">
+        <div i-carbon-close aria-hidden="true" />
       </button>
     </div>
 
-    <p text-xl font-serif mb2>
+    <h2 text-xl font-serif mb2>
       <b>{{ t('dashboard') }}</b>
-    </p>
+    </h2>
     <div v-if="passedTries.length >= 3 && triesMax" class="stats-panel" w-full max-w-100 p4 my4>
       <p text-lg font-serif mb2 mt--1 text-center tracking-widest>
         {{ t('guess-dist') }}

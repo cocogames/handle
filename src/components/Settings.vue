@@ -9,89 +9,62 @@ defineProps<{
 </script>
 
 <template>
-  <div flex="~ col">
-    <div flex="~ center wrap">
-      <div square-btn m2>
-        <button :class="locale === 'hans' ? 'text-primary' : 'op80' " @click="locale = 'hans'">
-          简体
-        </button>
-        <div w-1px h-4 border="r base" />
-        <button :class="locale === 'hant' ? 'text-primary' : 'op80' " @click="locale = 'hant'">
-          繁體
-        </button>
+  <div class="settings-panel">
+    <section class="settings-section" aria-labelledby="settings-language">
+      <h3 id="settings-language">{{ t('language') }}</h3>
+      <div class="settings-options" role="group" :aria-label="t('language')">
+        <button type="button" :class="{ active: locale === 'hans' }" :aria-pressed="locale === 'hans'" @click="locale = 'hans'">简体中文</button>
+        <button type="button" :class="{ active: locale === 'hant' }" :aria-pressed="locale === 'hant'" @click="locale = 'hant'">繁體中文</button>
+        <button type="button" :class="{ active: locale === 'en' }" :aria-pressed="locale === 'en'" @click="locale = 'en'">English</button>
       </div>
-      <button
-        square-btn m2
-        :class="colorblind ? 'text-primary' : 'op80' "
-        @click="colorblind = !colorblind"
-      >
+    </section>
+
+    <section class="settings-section" aria-labelledby="settings-display">
+      <h3 id="settings-display">{{ t('display') }}</h3>
+      <button class="settings-toggle" type="button" :class="{ active: colorblind }" :aria-pressed="colorblind" @click="colorblind = !colorblind">
         {{ t('colorblind-mode') }}
-        <div v-if="colorblind" square-btn-mark />
+        <span class="toggle-indicator" aria-hidden="true" />
       </button>
-    </div>
-    <div flex="~ center wrap">
-      <div square-btn m2>
-        <button :class="inputMode === 'py' ? 'text-primary' : 'op80' " @click="inputMode = 'py'">
-          {{ t('pinyin') }}
+    </section>
+
+    <section class="settings-section" aria-labelledby="settings-input">
+      <h3 id="settings-input">{{ t('input-mode') }}</h3>
+      <div class="settings-options" role="group" :aria-label="t('input-mode')">
+        <button type="button" :class="{ active: inputMode === 'py' }" :aria-pressed="inputMode === 'py'" @click="inputMode = 'py'">{{ t('pinyin') }}</button>
+        <button type="button" :class="{ active: inputMode === 'zy' }" :aria-pressed="inputMode === 'zy'" @click="inputMode = 'zy'">{{ t('zhuyin') }}</button>
+        <button type="button" :class="{ active: inputMode === 'sp' }" :aria-pressed="inputMode === 'sp'" @click="inputMode = 'sp'">{{ t('shuangpin') }}</button>
+      </div>
+    </section>
+
+    <section class="settings-section" aria-labelledby="settings-tone">
+      <h3 id="settings-tone">{{ t('tone-display') }}</h3>
+      <div class="settings-options" role="group" :aria-label="t('tone-display')">
+        <button type="button" :disabled="inputMode !== 'py'" :class="{ active: !useNumberTone }" :aria-pressed="!useNumberTone" @click="useNumberToneRaw = false">{{ t('tone-symbol') }}</button>
+        <button type="button" :disabled="inputMode !== 'py'" :class="{ active: useNumberTone }" :aria-pressed="useNumberTone" @click="useNumberToneRaw = true">{{ t('tone-number') }}</button>
+      </div>
+    </section>
+
+    <section v-if="inputMode === 'sp'" class="settings-section" aria-labelledby="settings-shuangpin">
+      <h3 id="settings-shuangpin">{{ t('shuangpin-scheme') }}</h3>
+      <div class="settings-options" role="group" :aria-label="t('shuangpin-scheme')">
+        <button type="button" :class="{ active: spMode === 'sougou' }" :aria-pressed="spMode === 'sougou'" @click="spMode = 'sougou'">{{ t('shuangpin-sougou') }}</button>
+        <button type="button" :class="{ active: spMode === 'xiaohe' }" :aria-pressed="spMode === 'xiaohe'" @click="spMode = 'xiaohe'">{{ t('shuangpin-xiaohe') }}</button>
+      </div>
+    </section>
+
+    <section v-if="!lite" class="settings-section" aria-labelledby="settings-gameplay">
+      <h3 id="settings-gameplay">{{ t('gameplay-options') }}</h3>
+      <div class="settings-toggle-list">
+        <button class="settings-toggle" type="button" :class="{ active: useNoHint }" :aria-pressed="useNoHint" @click="useNoHint = !useNoHint">
+          {{ t('hard-mode') }}<span class="toggle-indicator" aria-hidden="true" />
         </button>
-        <div w-1px h-4 border="r base" />
-        <button :class="inputMode === 'zy' ? 'text-primary' : 'op80' " @click="inputMode = 'zy'">
-          {{ t('zhuyin') }}
+        <button class="settings-toggle" type="button" :class="{ active: useCheckAssist }" :aria-pressed="useCheckAssist" @click="useCheckAssist = !useCheckAssist">
+          {{ t('check-assist') }}<span class="toggle-indicator" aria-hidden="true" />
         </button>
-        <div w-1px h-4 border="r base" />
-        <button :class="inputMode === 'sp' ? 'text-primary' : 'op80' " @click="inputMode = 'sp'">
-          {{ t('shuangpin') }}
+        <button class="settings-toggle" type="button" :class="{ active: useStrictMode }" :aria-pressed="useStrictMode" :disabled="!!meta.tries?.length" @click="useStrictMode = !useStrictMode">
+          {{ t('strict-mode') }}<span class="toggle-indicator" aria-hidden="true" />
         </button>
       </div>
-      <div square-btn m2 :class="inputMode !== 'py' ? 'op50 pointer-events-none' : ''">
-        <button :class="!useNumberTone ? 'text-primary' : 'op80' " @click="useNumberToneRaw = false">
-          {{ t('tone-symbol') }}
-        </button>
-        <div w-1px h-4 border="r base" />
-        <button :class="useNumberTone ? 'text-primary' : 'op80' " @click="useNumberToneRaw = true">
-          {{ t('tone-number') }}
-        </button>
-      </div>
-    </div>
-    <div v-if="inputMode === 'sp'" flex="~ center wrap">
-      <div square-btn m2>
-        <button :class="spMode === 'sougou' ? 'text-primary' : 'op80' " @click="spMode = 'sougou'">
-          {{ t('shuangpin-sougou') }}
-        </button>
-        <div w-1px h-4 border="r base" />
-        <button :class="spMode === 'xiaohe' ? 'text-primary' : 'op80' " @click="spMode = 'xiaohe'">
-          {{ t('shuangpin-xiaohe') }}
-        </button>
-      </div>
-    </div>
-    <div v-if="!lite" flex="~ center wrap">
-      <button
-        square-btn m2
-        :class="useNoHint ? 'text-primary' : 'op80' "
-        @click="useNoHint = !useNoHint"
-      >
-        {{ t('hard-mode') }}
-        <div v-if="useNoHint" square-btn-mark />
-      </button>
-      <button
-        square-btn m2
-        :class="useCheckAssist ? 'text-primary' : 'op80' "
-        @click="useCheckAssist = !useCheckAssist"
-      >
-        {{ t('check-assist') }}
-        <div v-if="useCheckAssist" square-btn-mark />
-      </button>
-      <button
-        square-btn m2
-        :class="[
-          useStrictMode ? 'text-primary' : 'op80',
-          !!meta.tries?.length ? 'op50 pointer-events-none' : '',
-        ]"
-        @click="useStrictMode = !useStrictMode"
-      >
-        {{ t('strict-mode') }}
-        <div v-if="useStrictMode" square-btn-mark />
-      </button>
-    </div>
+    </section>
   </div>
 </template>

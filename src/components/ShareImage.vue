@@ -32,7 +32,7 @@ async function render() {
 onMounted(() => render())
 
 async function download() {
-  saveAs(dataUrl.value, `${t('name')} ${dayNoHanzi.value}${useMask.value ? ' 遮罩' : ''}.png`)
+  saveAs(dataUrl.value, `${t('name')} ${dayNoHanzi.value}${useMask.value ? ` ${t('mask-short')}` : ''}.png`)
 }
 </script>
 
@@ -40,7 +40,7 @@ async function download() {
   <div v-if="isMobile" op50 mb4>
     {{ t('press-and-download-image') }}
   </div>
-  <img v-if="dataUrl" :src="dataUrl" w-80 min-h-10 border="~ base rounded">
+  <img v-if="dataUrl" :src="dataUrl" :alt="t('share-image-alt')" w-80 min-h-10 border="~ base rounded">
   <div v-else w-80 border="~ base rounded" p4 animate-pulse>
     {{ t('rendering') }}
   </div>

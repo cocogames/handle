@@ -4,7 +4,7 @@
 
 ## 官方页面
 
-- [开始游戏](https://wordle.luomor.com/)：简体与繁体中文界面，每日一道四字成语。
+- [开始游戏](https://wordle.luomor.com/)：提供简体中文、繁体中文与 English 界面，每日一道四字成语。
 - [站点地图](https://wordle.luomor.com/sitemap.xml)
 
 ## 玩法

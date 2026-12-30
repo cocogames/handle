@@ -19,7 +19,7 @@ watchEffect(() => {
     </a>
     <NotTodayBanner v-if="dayNo < daySince" />
     <Navbar />
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" class="workspace" tabindex="-1">
       <section class="game-content" aria-labelledby="game-title" select-none>
         <header class="game-intro">
           <h1 id="game-title">
@@ -29,10 +29,12 @@ watchEffect(() => {
             {{ t('page-description') }}
           </p>
         </header>
-        <NoQuizToday v-if="!answer.word" />
-        <NoFuturePlay v-else-if="dayNo > daySince && !isDev" />
-        <NoPastPlay v-else-if="daySince - dayNo > DAYS_PLAY_BACK && !isDev" />
-        <Play v-else />
+        <div class="game-board">
+          <NoQuizToday v-if="!answer.word" />
+          <NoFuturePlay v-else-if="dayNo > daySince && !isDev" />
+          <NoPastPlay v-else-if="daySince - dayNo > DAYS_PLAY_BACK && !isDev" />
+          <Play v-else />
+        </div>
       </section>
       <GameGuide />
     </main>

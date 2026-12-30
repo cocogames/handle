@@ -1,11 +1,30 @@
 import { initialized, markEnd, markStart, meta, pauseTimer } from './storage'
 import { answer, dayNo, daySince, isDev, isFinished, isPassed, showCheatSheet, showHelp } from './state'
-import { t } from './i18n'
+import { htmlLang, locale, t } from './i18n'
 import { answers } from './answers/list'
 import { START_DATE } from './logic/constants'
 import { tryFixAnswer } from './logic/answer-fix'
 
-useTitle(computed(() => `${t('page-title')}｜${t('description')}`))
+const pageTitle = computed(() => `${t('page-title')}｜${t('description')}`)
+const ogLocale = computed(() => ({ hans: 'zh_CN', hant: 'zh_TW', en: 'en_US' })[locale.value])
+useTitle(pageTitle)
+
+function setMeta(selector: string, content: string) {
+  document.querySelector<HTMLMetaElement>(selector)?.setAttribute('content', content)
+}
+
+watchEffect(() => {
+  document.documentElement.lang = htmlLang.value
+  setMeta('meta[name="description"]', t('meta-description'))
+  setMeta('meta[property="og:title"]', pageTitle.value)
+  setMeta('meta[property="og:description"]', t('page-description'))
+  setMeta('meta[property="og:locale"]', ogLocale.value)
+  setMeta('meta[property="og:site_name"]', t('page-title'))
+  setMeta('meta[property="og:image:alt"]', t('og-image-alt'))
+  setMeta('meta[name="twitter:title"]', pageTitle.value)
+  setMeta('meta[name="twitter:description"]', t('page-description'))
+  setMeta('meta[name="twitter:image:alt"]', t('og-image-alt'))
+})
 
 if (!initialized.value)
   showHelp.value = true

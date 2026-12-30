@@ -74,6 +74,7 @@ onMounted(async () => {
     style="line-height: 19px;letter-spacing: 1px;"
     :rows="lines.length"
     :value="text" readonly
+    :aria-label="t('share-content')"
   />
   <button v-if="share.isSupported" my4 square-btn @click="shareSystem()">
     <div i-carbon-share />

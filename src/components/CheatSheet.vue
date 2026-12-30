@@ -36,9 +36,9 @@ const spConstants = computed(() => getShuangpinConstants(spMode.value))
       </button>
     </div>
 
-    <p text-xl font-serif mb8>
+    <h2 text-xl font-serif mb8>
       <b>{{ modeText }}{{ t('cheatsheet') }}</b>
-    </p>
+    </h2>
     <!-- Zhuyin -->
     <div
       v-if="inputMode === 'zy'"
