@@ -3,6 +3,7 @@ const props = withDefaults(defineProps<{
   modelValue?: boolean
   direction?: string
   mask?: boolean
+  label: string
 }>(), {
   modelValue: false,
   direction: 'bottom',
@@ -63,8 +64,12 @@ const transform = computed(() => {
 
 <template>
   <div
+    v-show="modelValue"
     fixed z-40
     :class="[containerPositionClass, modelValue ? '' : 'pointer-events-none']"
+    :aria-hidden="!modelValue"
+    :inert="modelValue ? undefined : ''"
+    @keydown.esc="$emit('update:modelValue', false)"
   >
     <div
       v-if="mask"
@@ -77,6 +82,9 @@ const transform = computed(() => {
       :class="[positionClass]"
       :data-direction="direction"
       :style="modelValue ? {} : { transform }"
+      role="dialog"
+      :aria-modal="modelValue ? true : undefined"
+      :aria-label="label"
     >
       <slot />
     </div>

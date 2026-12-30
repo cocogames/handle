@@ -19,24 +19,24 @@ const final = computed(() => ({ py: 'uo', zy: 'ㄨㄛ', sp: 'o' }[inputMode.valu
 <template>
   <div p="x5 y10" flex="~ col gap-2 y-center" relative>
     <div absolute top-4 right-4 flex="~ gap-3">
-      <button v-if="!initialized" icon-btn @click="isDark = !isDark">
-        <div i-carbon-sun dark:i-carbon-moon />
+      <button v-if="!initialized" type="button" icon-btn :aria-label="t('toggle-dark')" :title="t('toggle-dark')" @click="isDark = !isDark">
+        <div i-carbon-sun dark:i-carbon-moon aria-hidden="true" />
       </button>
-      <button v-else icon-btn @click="start()">
-        <div i-carbon-close />
+      <button v-else type="button" icon-btn :aria-label="t('close')" :title="t('close')" @click="start()">
+        <div i-carbon-close aria-hidden="true" />
       </button>
     </div>
 
-    <AppName h="2.5rem" />
+    <AppName h="2.5rem" aria-hidden="true" />
     <div mt--1 op50 text-sm>
       {{ t('description') }}
     </div>
 
     <div h-1px w-10 border="b base" m4 />
 
-    <p text-xl font-serif mb4>
+    <h2 class="help-title" text-xl font-serif mb4>
       <b>{{ t('rule') }}</b>
-    </p>
+    </h2>
 
     <p>{{ t('intro-1') }} <b text-ok>{{ t('intro-2') }}</b>。</p>
     <p>{{ t('intro-3') }}</p>
@@ -60,7 +60,7 @@ const final = computed(() => ({ py: 'uo', zy: 'ㄨㄛ', sp: 'o' }[inputMode.valu
 
     <div h-1px w-10 border="b base" m4 />
 
-    <button btn p="x4 y2" @click="start()">
+    <button type="button" btn p="x4 y2" @click="start()">
       <span tracking-1 pl1>{{ t('start') }}</span>
     </button>
     <div op50>

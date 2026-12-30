@@ -31,8 +31,8 @@ const spConstants = computed(() => getShuangpinConstants(spMode.value))
 <template>
   <div p8 pt4 flex="~ col center" relative>
     <div absolute top-4 right-4 flex="~ gap-3">
-      <button icon-btn @click="close()">
-        <div i-carbon-close />
+      <button type="button" icon-btn :aria-label="t('close')" :title="t('close')" @click="close()">
+        <div i-carbon-close aria-hidden="true" />
       </button>
     </div>
 

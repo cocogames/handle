@@ -99,7 +99,9 @@ watchEffect(() => {
               class="game-input"
               bg-transparent w-86 max-w-full p3 outline-none text-center
               type="text"
-              autocomplete="false"
+              autocomplete="off"
+              enterkeyhint="done"
+              :aria-label="t('input-placeholder')"
               :placeholder="t('input-placeholder')"
               :disabled="isFinished"
               :class="{ shake }"
@@ -111,6 +113,9 @@ watchEffect(() => {
               flex="~ center" bg-base
               transition-all duration-300 text-mis
               pointer-events-none
+              role="status"
+              aria-live="polite"
+              :aria-hidden="!showToast"
               :class="showToast ? '' : 'op0 translate-y--1'"
             >
               <span tracking-1 pl1>

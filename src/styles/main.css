@@ -64,7 +64,8 @@ input {
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+summary:focus-visible {
   outline: 3px solid rgba(103, 80, 201, 0.32);
   outline-offset: 3px;
 }
@@ -123,6 +124,142 @@ p {
   max-width: 620px;
   margin: 0 auto;
   padding: clamp(16px, 3vw, 28px) 16px 36px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--c-primary-deep);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-180%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  color: #ffffff;
+  transform: translateY(0);
+}
+
+.game-intro {
+  max-width: 510px;
+  margin: 0 auto 4px;
+}
+
+.game-intro h1 {
+  color: var(--c-primary);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  font-size: clamp(27px, 5vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.game-intro p {
+  margin-top: 10px;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.guide-section {
+  padding: 36px 20px 48px;
+  border-top: 1px solid var(--c-line);
+  background: rgba(255, 255, 255, 0.42);
+  user-select: text;
+}
+
+.dark .guide-section {
+  background: rgba(43, 37, 64, 0.35);
+}
+
+.guide-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.guide-intro h2 {
+  color: var(--c-ink);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.guide-intro p {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.guide-list {
+  margin-top: 24px;
+  border-top: 1px solid var(--c-line);
+}
+
+.guide-item {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.guide-item summary {
+  position: relative;
+  padding: 18px 40px 18px 0;
+  color: var(--c-ink);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.guide-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-item summary::after {
+  position: absolute;
+  top: 15px;
+  right: 4px;
+  color: var(--c-primary);
+  content: '+';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.guide-item[open] summary::after {
+  content: '−';
+}
+
+.guide-item p {
+  max-width: 65ch;
+  margin: 0;
+  padding: 0 32px 20px 0;
+  color: var(--c-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.guide-help-button {
+  margin-top: 18px;
+  padding: 8px 0;
+  color: var(--c-primary);
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.help-title {
+  text-align: center;
 }
 
 .game-input-wrap {
