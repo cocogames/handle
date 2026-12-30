@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { getShuangpinConstants, pinyinFinals, pinyinInitials, zhuyinSymbols } from '@hankit/tools'
+import { pinyinFinals, pinyinInitials } from '../../packages/tools/src/pinyin/constants'
+import { getShuangpinConstants } from '../../packages/tools/src/shuangpin/constants'
+import { zhuyinSymbols } from '../../packages/tools/src/zhuyin/constants'
 import { inputMode, spMode } from '~/storage'
 import { t } from '~/i18n'
 import { getSymbolState, showCheatSheet } from '~/state'

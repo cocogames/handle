@@ -2,6 +2,7 @@ import { initialized, markEnd, markStart, meta, pauseTimer } from './storage'
 import { answer, dayNo, daySince, isDev, isFinished, isPassed, showCheatSheet, showHelp } from './state'
 import { htmlLang, locale, t } from './i18n'
 import { answers } from './answers/list'
+import { loadGameData } from './logic'
 import { START_DATE } from './logic/constants'
 import { tryFixAnswer } from './logic/answer-fix'
 
@@ -25,6 +26,17 @@ watchEffect(() => {
   setMeta('meta[name="twitter:description"]', t('page-description'))
   setMeta('meta[name="twitter:image:alt"]', t('og-image-alt'))
 })
+
+if ('requestIdleCallback' in window) {
+  window.requestIdleCallback(() => {
+    void loadGameData()
+  }, { timeout: 2000 })
+}
+else {
+  window.setTimeout(() => {
+    void loadGameData()
+  }, 100)
+}
 
 if (!initialized.value)
   showHelp.value = true

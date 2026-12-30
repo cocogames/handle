@@ -47,7 +47,7 @@ export default defineConfig({
             return 'idioms'
           if (id.includes('polyphones.json'))
             return 'polyphones'
-          if (id.includes('node_modules') && !id.endsWith('.css'))
+          if (id.includes('node_modules') && !id.includes('/node_modules/pinyin/') && !id.endsWith('.css'))
             return 'vendor'
         },
       },

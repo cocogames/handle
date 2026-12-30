@@ -1,6 +1,9 @@
 import seedrandom from 'seedrandom'
 import type { SpMode } from '@hankit/tools'
-import { pinyinInitials, toShuangpin, toSimplified, toZhuyin } from '@hankit/tools'
+import { toSimplified } from '../../packages/tools/src/convert'
+import { pinyinInitials } from '../../packages/tools/src/pinyin/constants'
+import { toShuangpin } from '../../packages/tools/src/shuangpin/covert'
+import { toZhuyin } from '../../packages/tools/src/zhuyin/convert'
 import type { InputMode, MatchResult, ParsedChar } from './types'
 import { getPinyin } from './idioms'
 

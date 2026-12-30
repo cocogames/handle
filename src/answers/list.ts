@@ -540,7 +540,8 @@ export const answers: string[][] = [
 
 // duplicated check
 if (import.meta.hot) {
-  const { checkValidIdiom } = await import('../logic')
+  const { checkValidIdiom, loadGameData } = await import('../logic')
+  await loadGameData()
   const map = new Map<string, number>()
   answers.forEach((a, i) => {
     if (!a[0])

@@ -1,31 +1,52 @@
 <script setup lang="ts">
-import { filterNonChineseChars } from '@hankit/tools'
+import { filterNonChineseChars } from '../../packages/tools/src/hanzi/filter'
 import { answer, dayNo, isDev, isFailed, isFinished, showCheatSheet, showFailed, showHelp, showHint } from '~/state'
 import { markStart, meta, tries, useNoHint, useStrictMode } from '~/storage'
 import { t } from '~/i18n'
-import { TRIES_LIMIT, WORD_LENGTH, checkValidIdiom } from '~/logic'
+import { TRIES_LIMIT, WORD_LENGTH, checkValidIdiom, loadGameData } from '~/logic'
 
 const el = ref<HTMLInputElement>()
 const input = ref('')
 const inputValue = ref('')
 const showToast = autoResetRef(false, 1000)
+const showLoadError = autoResetRef(false, 2000)
+const inputError = computed(() => showToast.value || showLoadError.value)
+const submitting = ref(false)
 const shake = autoResetRef(false, 500)
 
 const isFinishedDelay = debouncedRef(isFinished, 800)
 
-function enter() {
-  if (input.value.length !== WORD_LENGTH)
+async function enter() {
+  const word = input.value
+  if (submitting.value || word.length !== WORD_LENGTH)
     return
-  if (!checkValidIdiom(input.value, useStrictMode.value)) {
-    showToast.value = true
-    shake.value = true
-    return false
+
+  const submittedDay = dayNo.value
+  submitting.value = true
+  try {
+    const loaded = await loadGameData()
+    if (!loaded) {
+      showLoadError.value = true
+      return
+    }
+    if (dayNo.value !== submittedDay)
+      return
+    if (!checkValidIdiom(word, useStrictMode.value)) {
+      showToast.value = true
+      shake.value = true
+      return
+    }
+    if (meta.value.strict == null)
+      meta.value.strict = useStrictMode.value
+    tries.value.push(word)
+    if (input.value === word) {
+      input.value = ''
+      inputValue.value = ''
+    }
   }
-  if (meta.value.strict == null)
-    meta.value.strict = useStrictMode.value
-  tries.value.push(input.value)
-  input.value = ''
-  inputValue.value = ''
+  finally {
+    submitting.value = false
+  }
 }
 function reset() {
   tries.value = []
@@ -91,7 +112,7 @@ watchEffect(() => {
       <div mt-1 />
 
       <Transition name="fade-out">
-        <div v-if="!isFinished" class="game-form">
+        <div v-if="!isFinished" class="game-form" :aria-busy="submitting">
           <div class="game-input-wrap" relative border="2 base rounded-0">
             <input
               ref="el"
@@ -115,11 +136,11 @@ watchEffect(() => {
               pointer-events-none
               role="status"
               aria-live="polite"
-              :aria-hidden="!showToast"
-              :class="showToast ? '' : 'op0 translate-y--1'"
+              :aria-hidden="!inputError"
+              :class="inputError ? '' : 'op0 translate-y--1'"
             >
               <span tracking-1 pl1>
-                {{ t('invalid-idiom') }}
+                {{ showLoadError ? t('data-load-error') : t('invalid-idiom') }}
               </span>
             </div>
           </div>
@@ -128,10 +149,10 @@ watchEffect(() => {
             type="button"
             mt3
             btn p="x6 y2"
-            :disabled="input.length !== WORD_LENGTH"
+            :disabled="submitting || input.length !== WORD_LENGTH"
             @click="enter"
           >
-            {{ t('ok-spaced') }}
+            {{ submitting ? t('loading') : t('ok-spaced') }}
           </button>
           <div v-if="tries.length > 4 && !isFailed" op50>
             {{ t('tries-rest', TRIES_LIMIT - tries.length) }}
